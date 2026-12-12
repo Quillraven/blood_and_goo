@@ -8,10 +8,9 @@ const minimap = Object.values(rendered)[0]?.default;
 ---
 
 <Base title="Forest">
-  <Book title="The forest" lead="Where every hunt takes place. Zoom in to scout your route.">
+  <Book title="The forest" lead="Where every hunt takes place.">
     {minimap ? (
-      <button type="button" class="btn wood zoom" aria-pressed="false">Zoom in</button>
-      <div class="map" tabindex="0" aria-label="Forest map, scrollable">
+      <div class="map">
         <div>
           <img src={minimap.src} width={minimap.width} height={minimap.height} alt="Top-down map of the forest with paths and clearings" />
           {/* position of the home portal in forest.tmj */}
@@ -23,12 +22,3 @@ const minimap = Object.values(rendered)[0]?.default;
     )}
   </Book>
 </Base>
-
-<script>
-  const zoom = document.querySelector('.zoom');
-  zoom?.addEventListener('click', () => {
-    const zoomed = document.querySelector('.map')!.classList.toggle('zoomed');
-    zoom.setAttribute('aria-pressed', String(zoomed));
-    zoom.textContent = zoomed ? 'Zoom out' : 'Zoom in';
-  });
-</script>
