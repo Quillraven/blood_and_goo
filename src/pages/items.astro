@@ -1,0 +1,15 @@
+---
+import Book from '../components/Book.astro';
+import ItemCard from '../components/ItemCard.astro';
+import Listing from '../components/Listing.astro';
+import { ITEMS } from '../data/types';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Items">
+  <Book title="Items" lead="Question marks are secrets you discover in the game.">
+    <Listing name="items" filters={['equipment', 'ingredient']}>
+      {ITEMS.map((item) => <ItemCard item={item} />)}
+    </Listing>
+  </Book>
+</Base>

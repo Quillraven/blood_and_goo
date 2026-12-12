@@ -1,0 +1,15 @@
+---
+import Book from '../components/Book.astro';
+import Listing from '../components/Listing.astro';
+import SlimeCard from '../components/SlimeCard.astro';
+import { SLIMES } from '../data/types';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Bestiary">
+  <Book title="Bestiary" lead="Select a slime for details.">
+    <Listing name="bestiary" filters={['regular', 'boss']}>
+      {SLIMES.map((slime) => <SlimeCard slime={slime} />)}
+    </Listing>
+  </Book>
+</Base>

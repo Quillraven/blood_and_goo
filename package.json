@@ -1,0 +1,18 @@
+{
+  "name": "blood_and_goo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "minimap": "mkdir -p src/generated && tmxrasterizer --tilesize 4 --hide-layer boss --hide-layer quest ${GAME_DIR:-../slime_slayer}/assets/map/forest.tmj src/generated/forest-minimap.png"
+  },
+  "dependencies": {
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

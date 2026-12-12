@@ -1,0 +1,29 @@
+---
+import { ART, type ArtName } from '../lib/art';
+import { image } from '../lib/generated';
+
+interface Props {
+  art: ArtName;
+  /** Name of the game sprite that replaces the placeholder [art], if it was exported. */
+  name?: string;
+  color?: string;
+}
+
+const { art, name, color = '#a5d944' } = Astro.props;
+const real = name ? image(name) : undefined;
+const INK = '#2a170c';
+const rows: string[] = ART[art];
+const width = Math.max(...rows.map((row) => row.length));
+const fill: Record<string, string> = {
+  X: INK, o: color, O: `color-mix(in srgb, ${color} 68%, ${INK})`, '+': `color-mix(in srgb, ${color} 45%, white)`, w: '#fff', b: INK,
+  y: '#f0c04a', h: '#4a3a44', s: '#efc08c', r: '#b8452f', t: '#7a5236', l: '#4a5a78', p: '#6a3f8f', g: '#4f8a4a', n: '#7a4a2a',
+};
+---
+
+{real ? (
+  <img class="sprite real" src={real.src} width={real.width} height={real.height} style={`width:${real.width * 3}px`} alt="" />
+) : (
+  <svg class="sprite" viewBox={`0 0 ${width} ${rows.length}`} shape-rendering="crispEdges" aria-hidden="true">
+    {rows.flatMap((row, y) => [...row].map((c, x) => fill[c] && <rect x={x} y={y} width="1.03" height="1.03" style={`fill:${fill[c]}`} />))}
+  </svg>
+)}

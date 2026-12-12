@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+# rendered from licensed game art at build time
+src/generated/
+# throwaway design mocks
+mocks/

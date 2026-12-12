@@ -1,0 +1,30 @@
+---
+import Book from '../components/Book.astro';
+import Sprite from '../components/Sprite.astro';
+import { SPIRITS } from '../data/types';
+import { image } from '../lib/generated';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Spirits">
+  <Book title="Spirits" lead="Unlock companions in the spirit book with XP.">
+    <div class="grid spirits">
+      {SPIRITS.map((spirit) => (
+        <article class={`spirit el-${spirit.id}`}>
+          <header>
+            <div class="portrait"><Sprite art={spirit.id} name={`${spirit.id}-spirit`} color={spirit.color} /></div>
+            <div><h2>{spirit.name}</h2><p>{spirit.text}</p><span class="chip">{spirit.cost} XP</span></div>
+          </header>
+          {spirit.skills.map((skill) => (
+            <div class="spell">
+              {image(`skill-${skill.id}`) && <img class="icon" src={image(`skill-${skill.id}`)!.src} width="64" height="64" alt="" />}
+              <h3>{skill.name}<em>{skill.kind}</em></h3>
+              <p>{skill.text}</p>
+              <span class="chip">{skill.cost} XP</span><span class="chip">Max level {skill.maxLevel}</span>
+            </div>
+          ))}
+        </article>
+      ))}
+    </div>
+  </Book>
+</Base>

@@ -1,0 +1,16 @@
+---
+import RecipeGrid from './RecipeGrid.astro';
+import Sprite from './Sprite.astro';
+import type { Item } from '../data/types';
+
+const { item } = Astro.props as { item: Item };
+---
+
+<a class="entry item" href={`#${item.id}`} id={item.id} data-tag={item.craftable ? 'equipment' : 'ingredient'}>
+  <h3>{item.name}<em>{item.slot}</em></h3>
+  <div class="body">
+    <div class="portrait"><Sprite art={item.art} name={item.id} color={item.color} /></div>
+    <div>{item.bonus && <strong>{item.bonus}</strong>}<p>{item.text}</p></div>
+    {item.craftable && <RecipeGrid recipe={item.recipe} />}
+  </div>
+</a>

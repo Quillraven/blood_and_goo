@@ -1,0 +1,140 @@
+[
+  {
+    "id": "green-slime",
+    "name": "Green Slime",
+    "color": "#5fbf4a",
+    "boss": false,
+    "hp": 80,
+    "damage": 15,
+    "xp": 4,
+    "drops": [
+      "Green Goo",
+      "Nature Essence"
+    ],
+    "ability": "Heal",
+    "text": "Heals its wounded friends. Deal with it first."
+  },
+  {
+    "id": "undead-slime",
+    "name": "Undead Slime",
+    "color": "#8d9aa8",
+    "boss": false,
+    "hp": 120,
+    "damage": 22.5,
+    "xp": 10,
+    "drops": [
+      "Undead Goo",
+      "Wind Essence"
+    ],
+    "ability": "Revive",
+    "text": "Sometimes gets back up after the killing blow."
+  },
+  {
+    "id": "fire-slime",
+    "name": "Fire Slime",
+    "color": "#e8622c",
+    "boss": false,
+    "hp": 120,
+    "damage": 23,
+    "xp": 10,
+    "drops": [
+      "Fire Goo",
+      "Fire Essence"
+    ],
+    "ability": "Firebolt",
+    "text": "Shoots fire bolts from a safe distance."
+  },
+  {
+    "id": "frost-slime",
+    "name": "Frost Slime",
+    "color": "#62c4e8",
+    "boss": false,
+    "hp": 120,
+    "damage": 22.5,
+    "xp": 10,
+    "drops": [
+      "Frost Goo",
+      "Water Essence"
+    ],
+    "ability": "Frost Breath",
+    "text": "Its cold breath slows you down."
+  },
+  {
+    "id": "bomb-slime",
+    "name": "Bomb Slime",
+    "color": "#5a4a6a",
+    "boss": false,
+    "hp": 180,
+    "damage": 34,
+    "xp": 25,
+    "drops": [
+      "Bomb Goo",
+      "Fire Essence"
+    ],
+    "ability": "Self-destruct",
+    "text": "Explodes in your face. No reward if it does."
+  },
+  {
+    "id": "lightning-slime",
+    "name": "Lightning Slime",
+    "color": "#f2d33c",
+    "boss": false,
+    "hp": 270,
+    "damage": 50,
+    "xp": 75,
+    "drops": [
+      "Lightning Goo",
+      "Lightning Essence"
+    ],
+    "ability": "Lightning Armor",
+    "text": "Arms itself with lightning. Strikers get confused."
+  },
+  {
+    "id": "crystal-slime",
+    "name": "Crystal Slime",
+    "color": "#b98cf0",
+    "boss": true,
+    "hp": null,
+    "damage": null,
+    "xp": null,
+    "drops": null,
+    "ability": null,
+    "text": null
+  },
+  {
+    "id": "ember-slime",
+    "name": "Ember Slime",
+    "color": "#c0392b",
+    "boss": true,
+    "hp": null,
+    "damage": null,
+    "xp": null,
+    "drops": null,
+    "ability": null,
+    "text": null
+  },
+  {
+    "id": "mushroom-slime",
+    "name": "Mushroom Slime",
+    "color": "#d97a9a",
+    "boss": true,
+    "hp": null,
+    "damage": null,
+    "xp": null,
+    "drops": null,
+    "ability": null,
+    "text": null
+  },
+  {
+    "id": "mother-of-all-slimes",
+    "name": "Mother of All Slimes",
+    "color": "#3f9e6e",
+    "boss": true,
+    "hp": null,
+    "damage": null,
+    "xp": null,
+    "drops": null,
+    "ability": null,
+    "text": null
+  }
+]

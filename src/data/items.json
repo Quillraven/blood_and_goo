@@ -1,0 +1,149 @@
+[
+  {
+    "id": "leaf-cap",
+    "name": "Leaf Cap",
+    "art": "cap",
+    "color": "#5fbf4a",
+    "slot": "Head",
+    "bonus": "Armor +3",
+    "text": "A cap woven from fresh leaves.",
+    "craftable": true,
+    "recipe": [
+      [
+        "leaf",
+        "rock",
+        "leaf"
+      ]
+    ]
+  },
+  {
+    "id": "leaf-armor",
+    "name": "Leaf Armor",
+    "art": "armor",
+    "color": "#5fbf4a",
+    "slot": "Body",
+    "bonus": "Armor +4",
+    "text": "Layers of leaves, weighted with stone.",
+    "craftable": true,
+    "recipe": [
+      [
+        "leaf",
+        null,
+        "leaf"
+      ],
+      [
+        "leaf",
+        "rock",
+        "leaf"
+      ],
+      [
+        null,
+        "rock",
+        null
+      ]
+    ]
+  },
+  {
+    "id": "wooden-sword",
+    "name": "Wooden Sword",
+    "art": "sword",
+    "color": "#b07a43",
+    "slot": "Weapon",
+    "bonus": "Damage +4",
+    "text": "Better than bare hands.",
+    "craftable": true,
+    "recipe": [
+      [
+        null,
+        "branch",
+        null
+      ],
+      [
+        null,
+        "branch",
+        null
+      ],
+      [
+        "root",
+        "branch",
+        "root"
+      ],
+      [
+        null,
+        "root",
+        null
+      ]
+    ]
+  },
+  {
+    "id": "wooden-shield",
+    "name": "Wooden Shield",
+    "art": "shield",
+    "color": "#b07a43",
+    "slot": "Shield",
+    "bonus": "Armor +3",
+    "text": "Branches bound with roots.",
+    "craftable": true,
+    "recipe": [
+      [
+        "branch",
+        "root",
+        "branch"
+      ],
+      [
+        "branch",
+        "branch",
+        "branch"
+      ],
+      [
+        null,
+        "branch",
+        null
+      ]
+    ]
+  },
+  {
+    "id": "hardened-cap",
+    "name": "Hardened Cap",
+    "art": "cap",
+    "color": "#a0a7b4",
+    "slot": "Head",
+    "bonus": "Armor +6",
+    "text": "A cap that takes a hit.",
+    "craftable": true,
+    "recipe": null
+  },
+  {
+    "id": "stone-sword",
+    "name": "Stone Sword",
+    "art": "sword",
+    "color": "#a0a7b4",
+    "slot": "Weapon",
+    "bonus": "Damage +9",
+    "text": "Heavy, blunt and convincing.",
+    "craftable": true,
+    "recipe": null
+  },
+  {
+    "id": "leaf",
+    "name": "Leaf",
+    "art": "leaf",
+    "color": "#5fbf4a",
+    "slot": "Ingredient",
+    "bonus": null,
+    "text": "Found near trees.",
+    "craftable": false,
+    "recipe": null
+  },
+  {
+    "id": "mushroom",
+    "name": "Mushroom",
+    "art": "mushroom",
+    "color": "#d9534f",
+    "slot": "Ingredient",
+    "bonus": null,
+    "text": "Grows in the shade of the forest.",
+    "craftable": false,
+    "recipe": null
+  }
+]

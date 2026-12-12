@@ -1,0 +1,146 @@
+[
+  {
+    "id": "dash",
+    "name": "Dash",
+    "kind": "Active",
+    "element": "wind",
+    "cost": 150,
+    "maxLevel": 1,
+    "text": "Dash in your movement direction. You are invulnerable while dashing."
+  },
+  {
+    "id": "run",
+    "name": "Run",
+    "kind": "Active",
+    "element": "wind",
+    "cost": 75,
+    "maxLevel": 1,
+    "text": "Hold the run key to run faster."
+  },
+  {
+    "id": "walk-attack",
+    "name": "Walk Attack",
+    "kind": "Active",
+    "element": "water",
+    "cost": 300,
+    "maxLevel": 1,
+    "text": "Attack while moving, at 75% damage and reduced speed."
+  },
+  {
+    "id": "whirlwind",
+    "name": "Whirlwind",
+    "kind": "Active",
+    "element": "wind",
+    "cost": 500,
+    "maxLevel": 1,
+    "text": "Hold attack for 2 s and release: hits everyone around you for 250% damage."
+  },
+  {
+    "id": "fire-slash",
+    "name": "Fire Slash",
+    "kind": "Active",
+    "element": "fire",
+    "cost": 300,
+    "maxLevel": 1,
+    "text": "A wide flaming slash. +20 damage, +5% critical chance, +4 fire damage."
+  },
+  {
+    "id": "armor",
+    "name": "Armor",
+    "kind": "Passive",
+    "element": "nature",
+    "cost": 60,
+    "maxLevel": 5,
+    "text": "+1 armor per level."
+  },
+  {
+    "id": "evasion",
+    "name": "Evasion",
+    "kind": "Passive",
+    "element": "water",
+    "cost": 80,
+    "maxLevel": 5,
+    "text": "+2% evasion per level."
+  },
+  {
+    "id": "extra-hp",
+    "name": "Extra HP",
+    "kind": "Passive",
+    "element": "nature",
+    "cost": 80,
+    "maxLevel": 10,
+    "text": "+30 maximum health per level."
+  },
+  {
+    "id": "hp-regeneration",
+    "name": "HP Regeneration",
+    "kind": "Passive",
+    "element": "nature",
+    "cost": 40,
+    "maxLevel": 10,
+    "text": "+0.5 health per second per level."
+  },
+  {
+    "id": "fire-fist",
+    "name": "Fire Fist",
+    "kind": "Passive",
+    "element": "fire",
+    "cost": 60,
+    "maxLevel": 10,
+    "text": "+5 damage per level."
+  },
+  {
+    "id": "slime-bait",
+    "name": "Slime Bait",
+    "kind": "Hunt",
+    "element": "neutral",
+    "cost": 120,
+    "maxLevel": 5,
+    "text": "+1 slime in every herd per level."
+  },
+  {
+    "id": "slime-lure",
+    "name": "Slime Lure",
+    "kind": "Hunt",
+    "element": "neutral",
+    "cost": 300,
+    "maxLevel": 2,
+    "text": "+25% Lure per level: rarer slimes visit."
+  },
+  {
+    "id": "collector",
+    "name": "Collector",
+    "kind": "Hunt",
+    "element": "neutral",
+    "cost": 40,
+    "maxLevel": 3,
+    "text": "Loot and XP fly to you from farther away."
+  },
+  {
+    "id": "fast-learner",
+    "name": "Fast Learner",
+    "kind": "Hunt",
+    "element": "neutral",
+    "cost": 150,
+    "maxLevel": 2,
+    "text": "+50% XP from every orb per level."
+  },
+  {
+    "id": "long-hunt",
+    "name": "Long Hunt",
+    "kind": "Hunt",
+    "element": "neutral",
+    "cost": 150,
+    "maxLevel": 4,
+    "text": "+30 seconds per hunt and level."
+  },
+  {
+    "id": "alchemy",
+    "name": "Alchemy",
+    "kind": "Hunt",
+    "element": "neutral",
+    "cost": 50,
+    "maxLevel": 3,
+    "text": "Slimes, plants and stones drop items. Higher levels unlock recipes."
+  }
+]

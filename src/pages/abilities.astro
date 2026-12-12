@@ -1,0 +1,24 @@
+---
+import Book from '../components/Book.astro';
+import Listing from '../components/Listing.astro';
+import { image } from '../lib/generated';
+import { SKILLS } from '../data/types';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Abilities">
+  <Book title="Abilities" lead="The swordsman learns these in the skill book.">
+    <Listing name="abilities" filters={['fire', 'wind', 'nature', 'water', 'neutral']}>
+      {SKILLS.map((skill) => (
+        <a class={`entry skill el-${skill.element}`} href={`#${skill.id}`} id={skill.id} data-tag={skill.element}>
+          <h3>{skill.name}<em>{skill.kind}</em></h3>
+          <div class="body">
+            {image(`skill-${skill.id}`) && <img class="icon" src={image(`skill-${skill.id}`)!.src} width="64" height="64" alt="" />}
+            <p>{skill.text}</p>
+            <div class="meta"><span class="chip">{skill.cost} XP</span><span class="chip">Max level {skill.maxLevel}</span></div>
+          </div>
+        </a>
+      ))}
+    </Listing>
+  </Book>
+</Base>

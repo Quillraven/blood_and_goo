@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+}
+
+const { title } = Astro.props;
+const pages = { '': 'Home', demo: 'Play', bestiary: 'Bestiary', items: 'Items', forest: 'Forest', spirits: 'Spirits', abilities: 'Abilities' };
+const current = Astro.url.pathname.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Blood & Goo, a small retro action game about hunting slimes." />
+    <title>{title ? `${title} · Blood & Goo` : 'Blood & Goo'}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="brand" href={url()}><span>Blood</span> &amp; <span>Goo</span></a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav">
+        {Object.entries(pages).map(([page, label]) => (
+          <a href={url(page)} aria-current={current === url(page).replace(/\/$/, '') ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>Placeholder texts and art &middot; &copy; Quillraven</footer>
+    <script>
+      const nav = document.querySelector('nav')!;
+      const menu = document.querySelector('.menu-toggle')!;
+      menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(nav.classList.toggle('open'))));
+    </script>
+  </body>
+</html>

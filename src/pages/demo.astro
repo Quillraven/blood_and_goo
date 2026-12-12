@@ -1,0 +1,14 @@
+---
+import Book from '../components/Book.astro';
+import Sprite from '../components/Sprite.astro';
+import Base from '../layouts/Base.astro';
+
+const controls = [['Arrows', 'Move'], ['Space', 'Attack, interact'], ['Ctrl', 'Dash'], ['Shift', 'Run'], ['I', 'Character']];
+---
+
+<Base title="Play">
+  <Book title="Play the demo" lead="The browser demo ends after six hunts. A keyboard is needed.">
+    <div class="game"><Sprite art="slime" color="#5fbf4a" /><p>The demo arrives here soon.</p></div>
+    <ul class="controls">{controls.map(([key, action]) => <li><kbd>{key}</kbd>{action}</li>)}</ul>
+  </Book>
+</Base>

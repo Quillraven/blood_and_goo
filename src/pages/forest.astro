@@ -1,0 +1,34 @@
+---
+import Book from '../components/Book.astro';
+import Base from '../layouts/Base.astro';
+
+// rendered from the game's forest map before the build (npm run minimap); absent without access to the game
+const rendered = import.meta.glob<{ default: ImageMetadata }>('../generated/forest-minimap.png', { eager: true });
+const minimap = Object.values(rendered)[0]?.default;
+---
+
+<Base title="Forest">
+  <Book title="The forest" lead="Where every hunt takes place. Zoom in to scout your route.">
+    {minimap ? (
+      <button type="button" class="btn wood zoom" aria-pressed="false">Zoom in</button>
+      <div class="map" tabindex="0" aria-label="Forest map, scrollable">
+        <div>
+          <img src={minimap.src} width={minimap.width} height={minimap.height} alt="Top-down map of the forest with paths and clearings" />
+          {/* position of the home portal in forest.tmj */}
+          <span class="pin">You start here</span>
+        </div>
+      </div>
+    ) : (
+      <p class="empty">The map of the forest is not drawn yet.</p>
+    )}
+  </Book>
+</Base>
+
+<script>
+  const zoom = document.querySelector('.zoom');
+  zoom?.addEventListener('click', () => {
+    const zoomed = document.querySelector('.map')!.classList.toggle('zoomed');
+    zoom.setAttribute('aria-pressed', String(zoomed));
+    zoom.textContent = zoomed ? 'Zoom out' : 'Zoom in';
+  });
+</script>
