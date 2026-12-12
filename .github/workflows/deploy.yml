@@ -1,7 +1,6 @@
 name: Deploy
+# manual only: every build takes the game's current main, so publishing is a decision
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +15,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      GAME_DIR: game
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -23,7 +24,29 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # next step: check out the game, export its data, render the minimap and build the demo
+      # the game is private; its data and art only exist in this build and on the published site
+      - uses: actions/checkout@v7
+        with:
+          repository: Quillraven/slime_slayer
+          ssh-key: ${{ secrets.GAME_DEPLOY_KEY }}
+          path: game
+          persist-credentials: false
+      # no Gradle cache: caches of a public repository are readable by pull requests of forks
+      - uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 17
+      - run: npm run export
+      - run: npm run demo
+      - name: Render the forest map
+        # the site still builds without the map, the run shows the failure
+        continue-on-error: true
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tiled
+          npm run minimap
+        env:
+          QT_QPA_PLATFORM: offscreen
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:

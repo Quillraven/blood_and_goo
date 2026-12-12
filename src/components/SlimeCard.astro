@@ -3,11 +3,10 @@ import Sprite from './Sprite.astro';
 import type { Slime } from '../data/types';
 
 const { slime } = Astro.props as { slime: Slime };
-const rarity: Record<number, string> = { 4: 'Common', 10: 'Magic', 25: 'Rare', 75: 'Unique' };
 ---
 
 <a class:list={['entry', 'slime', { 'is-boss': slime.boss }]} href={`#${slime.id}`} id={slime.id} data-tag={slime.boss ? 'boss' : 'regular'}>
-  <h3>{slime.name}<em>{slime.boss ? 'Boss' : rarity[slime.xp ?? 0]}</em></h3>
+  <h3>{slime.name}<em>{slime.boss ? 'Boss' : slime.rarity}</em></h3>
   <div class="body">
     <div class="portrait"><Sprite art={slime.boss ? 'boss' : 'slime'} name={slime.id} color={slime.color} /></div>
     <dl><dt>HP</dt><dd>{slime.hp ?? '???'}</dd><dt>DMG</dt><dd>{slime.damage ?? '???'}</dd><dt>XP</dt><dd>{slime.xp ?? '???'}</dd></dl>

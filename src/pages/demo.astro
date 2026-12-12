@@ -2,13 +2,36 @@
 import Book from '../components/Book.astro';
 import Sprite from '../components/Sprite.astro';
 import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+import { existsSync } from 'node:fs';
+
+// the web build of the game, copied there before the build; absent without access to the game
+const hasDemo = existsSync('public/game/index.html');
 
 const controls = [['Arrows', 'Move'], ['Space', 'Attack, interact'], ['Ctrl', 'Dash'], ['Shift', 'Run'], ['I', 'Character']];
 ---
 
 <Base title="Play">
   <Book title="Play the demo" lead="The browser demo ends after six hunts. A keyboard is needed.">
-    <div class="game"><Sprite art="slime" color="#5fbf4a" /><p>The demo arrives here soon.</p></div>
+    {hasDemo ? (
+      <div class="game">
+        <button type="button" class="btn" data-src={url('game/index.html')}>&#9654; Load the demo</button>
+      </div>
+    ) : (
+      <div class="game"><Sprite art="slime" color="#5fbf4a" /><p>The demo arrives here soon.</p></div>
+    )}
     <ul class="controls">{controls.map(([key, action]) => <li><kbd>{key}</kbd>{action}</li>)}</ul>
   </Book>
 </Base>
+
+<script>
+  // the game is a large download, so it only starts on request
+  const start = document.querySelector<HTMLButtonElement>('.game button');
+  start?.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.title = 'Blood & Goo demo';
+    frame.src = start.dataset.src!;
+    frame.addEventListener('load', () => frame.focus());
+    start.replaceWith(frame);
+  });
+</script>

@@ -11,8 +11,10 @@ export type Element = 'fire' | 'wind' | 'nature' | 'water' | 'neutral';
 export interface Slime {
   id: string;
   name: string;
-  color: string;
+  /** Colour of the placeholder sprite. */
+  color?: string;
   boss: boolean;
+  rarity: string | null;
   hp: number | null;
   damage: number | null;
   xp: number | null;
@@ -24,14 +26,15 @@ export interface Slime {
 export interface Item {
   id: string;
   name: string;
-  art: ArtName;
-  color: string;
+  /** Placeholder sprite and its colour. */
+  art?: ArtName;
+  color?: string;
   slot: string;
   bonus: string | null;
   text: string;
   craftable: boolean;
-  /** Rows from the top; null for a craftable item means the recipe is a secret. */
-  recipe: (string | null)[][] | null;
+  /** The craft grid cells row by row; null for a craftable item means the recipe is a secret. */
+  recipe: (string | null)[] | null;
 }
 
 export interface SpellSkill {
@@ -46,7 +49,7 @@ export interface SpellSkill {
 export interface Spirit {
   id: 'fire' | 'wind' | 'water' | 'nature';
   name: string;
-  color: string;
+  color?: string;
   cost: number;
   text: string;
   skills: SpellSkill[];

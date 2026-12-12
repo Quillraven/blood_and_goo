@@ -6,12 +6,9 @@ import { ART, type ArtName } from '../lib/art';
 const { recipe } = Astro.props as { recipe: Item['recipe'] };
 const colors: Record<string, string> = { leaf: '#5fbf4a', rock: '#a0a7b4', root: '#c9925a', branch: '#8a5a33', mushroom: '#d9534f' };
 
-// 3x4 like the in-game craft book, with the pattern centred
-const cells: (string | null)[] = Array(12).fill(null);
-recipe?.forEach((row, y) => row.forEach((ingredient, x) => {
-  cells[(Math.floor((4 - recipe.length) / 2) + y) * 3 + x] = ingredient;
-}));
-const label = recipe ? `Recipe: ${[...new Set(recipe.flat().filter(Boolean))].join(', ')}` : 'Secret recipe';
+// 3x4 like the in-game craft book
+const cells: (string | null)[] = recipe ?? Array(12).fill(null);
+const label = recipe ? `Recipe: ${[...new Set(recipe.filter(Boolean))].join(', ')}` : 'Secret recipe';
 ---
 
 <div class="recipe" role="img" aria-label={label}>

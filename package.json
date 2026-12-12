@@ -6,6 +6,8 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
+    "export": "cd ${GAME_DIR:-../slime_slayer} && ./gradlew --quiet :tool:exportWebData --args=\"$OLDPWD/src/generated\"",
+    "demo": "cd ${GAME_DIR:-../slime_slayer} && ./gradlew --quiet :teavm:gdx_teavm_web_wasm_build && rm -rf \"$OLDPWD/public/game\" && cp -r teavm/build/dist/wasm/webapp \"$OLDPWD/public/game\"",
     "minimap": "mkdir -p src/generated && tmxrasterizer --tilesize 4 --hide-layer boss --hide-layer quest ${GAME_DIR:-../slime_slayer}/assets/map/forest.tmj src/generated/forest-minimap.png"
   },
   "dependencies": {
@@ -13,6 +15,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.5",
     "typescript": "^6.0.3"
   }
 }

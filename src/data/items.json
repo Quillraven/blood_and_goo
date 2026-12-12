@@ -9,11 +9,18 @@
     "text": "A cap woven from fresh leaves.",
     "craftable": true,
     "recipe": [
-      [
-        "leaf",
-        "rock",
-        "leaf"
-      ]
+      null,
+      null,
+      null,
+      "leaf",
+      "rock",
+      "leaf",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
     ]
   },
   {
@@ -26,21 +33,18 @@
     "text": "Layers of leaves, weighted with stone.",
     "craftable": true,
     "recipe": [
-      [
-        "leaf",
-        null,
-        "leaf"
-      ],
-      [
-        "leaf",
-        "rock",
-        "leaf"
-      ],
-      [
-        null,
-        "rock",
-        null
-      ]
+      "leaf",
+      null,
+      "leaf",
+      "leaf",
+      "rock",
+      "leaf",
+      null,
+      "rock",
+      null,
+      null,
+      null,
+      null
     ]
   },
   {
@@ -53,26 +57,18 @@
     "text": "Better than bare hands.",
     "craftable": true,
     "recipe": [
-      [
-        null,
-        "branch",
-        null
-      ],
-      [
-        null,
-        "branch",
-        null
-      ],
-      [
-        "root",
-        "branch",
-        "root"
-      ],
-      [
-        null,
-        "root",
-        null
-      ]
+      null,
+      "branch",
+      null,
+      null,
+      "branch",
+      null,
+      "root",
+      "branch",
+      "root",
+      null,
+      "root",
+      null
     ]
   },
   {
@@ -85,21 +81,18 @@
     "text": "Branches bound with roots.",
     "craftable": true,
     "recipe": [
-      [
-        "branch",
-        "root",
-        "branch"
-      ],
-      [
-        "branch",
-        "branch",
-        "branch"
-      ],
-      [
-        null,
-        "branch",
-        null
-      ]
+      "branch",
+      "root",
+      "branch",
+      "branch",
+      "branch",
+      "branch",
+      null,
+      "branch",
+      null,
+      null,
+      null,
+      null
     ]
   },
   {

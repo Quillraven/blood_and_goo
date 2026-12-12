@@ -12,7 +12,8 @@
       "Nature Essence"
     ],
     "ability": "Heal",
-    "text": "Heals its wounded friends. Deal with it first."
+    "text": "Heals its wounded friends. Deal with it first.",
+    "rarity": "Common"
   },
   {
     "id": "undead-slime",
@@ -27,7 +28,8 @@
       "Wind Essence"
     ],
     "ability": "Revive",
-    "text": "Sometimes gets back up after the killing blow."
+    "text": "Sometimes gets back up after the killing blow.",
+    "rarity": "Magic"
   },
   {
     "id": "fire-slime",
@@ -42,7 +44,8 @@
       "Fire Essence"
     ],
     "ability": "Firebolt",
-    "text": "Shoots fire bolts from a safe distance."
+    "text": "Shoots fire bolts from a safe distance.",
+    "rarity": "Magic"
   },
   {
     "id": "frost-slime",
@@ -57,7 +60,8 @@
       "Water Essence"
     ],
     "ability": "Frost Breath",
-    "text": "Its cold breath slows you down."
+    "text": "Its cold breath slows you down.",
+    "rarity": "Magic"
   },
   {
     "id": "bomb-slime",
@@ -72,7 +76,8 @@
       "Fire Essence"
     ],
     "ability": "Self-destruct",
-    "text": "Explodes in your face. No reward if it does."
+    "text": "Explodes in your face. No reward if it does.",
+    "rarity": "Rare"
   },
   {
     "id": "lightning-slime",
@@ -87,7 +92,8 @@
       "Lightning Essence"
     ],
     "ability": "Lightning Armor",
-    "text": "Arms itself with lightning. Strikers get confused."
+    "text": "Arms itself with lightning. Strikers get confused.",
+    "rarity": "Unique"
   },
   {
     "id": "crystal-slime",
@@ -99,7 +105,8 @@
     "xp": null,
     "drops": null,
     "ability": null,
-    "text": null
+    "text": null,
+    "rarity": null
   },
   {
     "id": "ember-slime",
@@ -111,7 +118,8 @@
     "xp": null,
     "drops": null,
     "ability": null,
-    "text": null
+    "text": null,
+    "rarity": null
   },
   {
     "id": "mushroom-slime",
@@ -123,7 +131,8 @@
     "xp": null,
     "drops": null,
     "ability": null,
-    "text": null
+    "text": null,
+    "rarity": null
   },
   {
     "id": "mother-of-all-slimes",
@@ -135,6 +144,7 @@
     "xp": null,
     "drops": null,
     "ability": null,
-    "text": null
+    "text": null,
+    "rarity": null
   }
 ]

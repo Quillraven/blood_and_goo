@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { image } from '../lib/generated';
 import { url } from '../lib/url';
 
 interface Props {
@@ -9,6 +10,10 @@ interface Props {
 const { title } = Astro.props;
 const pages = { '': 'Home', demo: 'Play', bestiary: 'Bestiary', items: 'Items', forest: 'Forest', spirits: 'Spirits', abilities: 'Abilities' };
 const current = Astro.url.pathname.replace(/\/$/, '');
+// the game's frames around cards and buttons, if it was exported
+const frame = image('frame1');
+const button = image('button1');
+const frames = frame && button ? `--frame:url(${frame.src});--button:url(${button.src})` : undefined;
 ---
 
 <!doctype html>
@@ -19,7 +24,7 @@ const current = Astro.url.pathname.replace(/\/$/, '');
     <meta name="description" content="Blood & Goo, a small retro action game about hunting slimes." />
     <title>{title ? `${title} · Blood & Goo` : 'Blood & Goo'}</title>
   </head>
-  <body>
+  <body class:list={{ 'game-frames': frames }} style={frames}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <a class="brand" href={url()}><span>Blood</span> &amp; <span>Goo</span></a>
@@ -31,7 +36,7 @@ const current = Astro.url.pathname.replace(/\/$/, '');
       </nav>
     </header>
     <main id="main"><slot /></main>
-    <footer>Placeholder texts and art &middot; &copy; Quillraven</footer>
+    <footer>{!frames && <>Placeholder texts and art &middot; </>}&copy; Quillraven</footer>
     <script>
       const nav = document.querySelector('nav')!;
       const menu = document.querySelector('.menu-toggle')!;

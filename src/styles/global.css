@@ -93,6 +93,7 @@ dl { display: grid; grid-template-columns: auto 1fr; column-gap: .4rem; font-siz
 .game { aspect-ratio: 16 / 9; max-width: 900px; margin: 0 auto 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; background: #14100e; border: 8px solid var(--wood); outline: 3px solid var(--ink); border-radius: 10px; }
 .game .sprite { width: 110px; }
 .game p { color: #fff; }
+.game iframe { width: 100%; height: 100%; border: 0; }
 .extra { display: none; }
 .sprite.real { max-width: 100%; height: auto; max-height: 100%; object-fit: contain; image-rendering: pixelated; margin-inline: auto; }
 .banner { grid-column: 1 / -1; }
@@ -134,3 +135,8 @@ em { font-family: inherit; }
 @media (max-width: 420px) { .slime .body { grid-template-columns: 64px 1fr; } .slime .drops { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .map:not(.zoomed) > div { max-width: calc(72vh * 4 / 3); margin: auto; }
+
+/* the game's frames around cards and buttons */
+.game-frames :is(.entry, .spirit, .btn.wood) { border: 15px solid transparent; border-image: var(--frame) 5 fill / 15px; background: none; outline: none; image-rendering: pixelated; }
+.game-frames .btn:not(.wood) { border: solid transparent; border-width: 12px 9px; border-image: var(--button) 4 3 fill / 12px 9px; background: none; box-shadow: none; padding: 0 .8rem; image-rendering: pixelated; }
+.game-frames .btn.wood { padding: 0 .6rem; }
