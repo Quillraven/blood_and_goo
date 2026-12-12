@@ -90,10 +90,15 @@ dl { display: grid; grid-template-columns: auto 1fr; column-gap: .4rem; font-siz
 .spell h3 { display: flex; justify-content: space-between; font-size: 20px; }
 .spell p { margin: .3rem 0 .5rem; font-size: 14px; }
 
-.game { aspect-ratio: 16 / 9; max-width: 900px; margin: 0 auto 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; background: #14100e; border: 8px solid var(--wood); outline: 3px solid var(--ink); border-radius: 10px; }
+.game { position: relative; aspect-ratio: 16 / 9; max-width: calc(80vh * 16 / 9); margin: 0 auto 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; background: #14100e; border: 8px solid var(--wood); outline: 3px solid var(--ink); border-radius: 10px; }
 .game .sprite { width: 110px; }
 .game p { color: #fff; }
 .game iframe { width: 100%; height: 100%; border: 0; }
+.game.expanded { position: fixed; inset: 0; z-index: 10; aspect-ratio: auto; max-width: none; margin: 0; border: 0; border-radius: 0; outline: 0; }
+.game .leave { position: absolute; top: .5rem; right: .5rem; opacity: .6; }
+.game .leave:hover, .game .leave:focus-visible { opacity: 1; }
+.screen-modes { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-bottom: 1.5rem; }
+.no-scroll { overflow: hidden; }
 .extra { display: none; }
 .sprite.real { max-width: 100%; height: auto; max-height: 100%; object-fit: contain; image-rendering: pixelated; margin-inline: auto; }
 .banner { grid-column: 1 / -1; }
@@ -114,10 +119,8 @@ kbd { display: inline-block; font-size: 20px; margin-right: .5rem; padding: .1re
 footer { text-align: center; padding: 2rem 1rem 1rem; font-size: 13px; color: #fff; text-shadow: 1px 1px 0 var(--ink); }
 
 em { font-family: inherit; }
-.zoom { display: block; margin: 0 0 .8rem auto; }
-.map { overflow: auto; max-height: 75vh; border: 6px solid var(--wood); outline: 2px solid var(--ink); border-radius: 8px; }
-.map > div { position: relative; }
-.map.zoomed > div { width: 250%; }
+.map { border: 6px solid var(--wood); outline: 2px solid var(--ink); border-radius: 8px; }
+.map > div { position: relative; max-width: calc(72vh * 4 / 3); margin: auto; }
 .map img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .pin { position: absolute; left: 1%; bottom: 3%; padding: .2rem .6rem; font: 16px Ark, monospace; background: var(--light); border: 2px solid var(--ink); border-radius: 6px; }
 
@@ -134,7 +137,6 @@ em { font-family: inherit; }
 }
 @media (max-width: 420px) { .slime .body { grid-template-columns: 64px 1fr; } .slime .drops { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-.map:not(.zoomed) > div { max-width: calc(72vh * 4 / 3); margin: auto; }
 
 /* the game's frames around cards and buttons */
 .game-frames :is(.entry, .spirit, .btn.wood) { border: 15px solid transparent; border-image: var(--frame) 5 fill / 15px; background: none; outline: none; image-rendering: pixelated; }

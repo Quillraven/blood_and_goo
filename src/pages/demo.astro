@@ -15,7 +15,12 @@ const controls = [['Arrows', 'Move'], ['Space', 'Attack, interact'], ['Ctrl', 'D
   <Book title="Play the demo" lead="The browser demo ends after six hunts. A keyboard is needed.">
     {hasDemo ? (
       <div class="game">
-        <button type="button" class="btn" data-src={url('game/index.html')}>&#9654; Load the demo</button>
+        <button type="button" class="btn load" data-src={url('game/index.html')}>&#9654; Load the demo</button>
+        <button type="button" class="btn wood leave" hidden>Close</button>
+      </div>
+      <div class="screen-modes" hidden>
+        <button type="button" class="btn wood" data-mode="window">Fill the window</button>
+        <button type="button" class="btn wood" data-mode="fullscreen">Fullscreen</button>
       </div>
     ) : (
       <div class="game"><Sprite art="slime" color="#5fbf4a" /><p>The demo arrives here soon.</p></div>
@@ -25,13 +30,42 @@ const controls = [['Arrows', 'Move'], ['Space', 'Attack, interact'], ['Ctrl', 'D
 </Base>
 
 <script>
+  const game = document.querySelector<HTMLElement>('.game')!;
+  const load = game.querySelector<HTMLButtonElement>('.load');
+  const leave = game.querySelector<HTMLButtonElement>('.leave');
+  const modes = document.querySelector<HTMLElement>('.screen-modes');
+  // Chromium can leave Esc to the game in fullscreen, where holding it exits; other browsers exit at once
+  const keyboard = (navigator as { keyboard?: { lock?: (keys: string[]) => Promise<void>; unlock?: () => void } }).keyboard;
+
+  // the game only gets key presses while its frame has the focus
+  const focusGame = () => game.querySelector('iframe')?.focus();
+
+  function expand(expanded: boolean) {
+    game.classList.toggle('expanded', expanded);
+    document.body.classList.toggle('no-scroll', expanded);
+    leave!.hidden = !expanded;
+    focusGame();
+  }
+
   // the game is a large download, so it only starts on request
-  const start = document.querySelector<HTMLButtonElement>('.game button');
-  start?.addEventListener('click', () => {
+  load?.addEventListener('click', () => {
     const frame = document.createElement('iframe');
     frame.title = 'Blood & Goo demo';
-    frame.src = start.dataset.src!;
-    frame.addEventListener('load', () => frame.focus());
-    start.replaceWith(frame);
+    frame.src = load.dataset.src!;
+    frame.addEventListener('load', focusGame);
+    load.replaceWith(frame);
+    modes!.hidden = false;
+  });
+  modes?.querySelector('[data-mode=window]')!.addEventListener('click', () => expand(true));
+  modes?.querySelector('[data-mode=fullscreen]')!.addEventListener('click', async () => {
+    await game.requestFullscreen();
+    await keyboard?.lock?.(['Escape']);
+    focusGame();
+  });
+  leave?.addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : expand(false)));
+  document.addEventListener('fullscreenchange', () => {
+    const fullscreen = !!document.fullscreenElement;
+    if (!fullscreen) keyboard?.unlock?.();
+    expand(fullscreen);
   });
 </script>
