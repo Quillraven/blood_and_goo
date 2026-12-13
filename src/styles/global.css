@@ -1,7 +1,7 @@
 :root { --ink: #2a170c; --parch: #e7d5a1; --light: #f4eabf; --wood: #6b3f2a; --gold: #c9933f; --cover: #3b6ea5; --cover-dark: #24345c; --meadow: #5a7f3d; --green: #51a878; --blood: #943230; --goo: #a5d944; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 h1, h2, h3 { font-size: inherit; font-weight: inherit; }
-@font-face { font-family: Ark; src: url(../assets/font/ArkPixel-10px.ttf); }
+@font-face { font-family: Ark; src: url(../assets/font/ArkPixel-10px.woff2) format("woff2"); font-display: swap; }
 [hidden] { display: none !important; }
 /* grass tufts and flowers, like the game's meadow */
 body { min-height: 100vh; display: flex; flex-direction: column; color: var(--ink); font: 16px/1.55 system-ui, sans-serif;
