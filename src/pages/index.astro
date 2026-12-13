@@ -8,10 +8,29 @@ const banner = image('banner');
 const slime = image('banner-slime');
 // where the idle animation goes on the banner, in percent, and the frame time it starts at
 const slimes = generated<{ left: number; top: number; width: number; height: number; delay: number }[]>('banner', []);
-const { story, goal } = generated('story', {
-  story: 'A swordsman and his wife moved into the forest to study its slimes up close. She was a gifted alchemist; he was just a beginner. Eight months ago he was too late to save her.',
-  goal: 'Alchemy can transmute anything, so somewhere there must be a transmutation that brings her back. The last component is the goo of the mother of all slimes …',
+const story = generated('story', {
+  time: '8 months ago...',
+  story: [
+    'We moved into the forest because of the slimes, to study them up close.',
+    'She was a gifted alchemist. I was just a beginner, and not a very skilled one.',
+    'She believed that slimes hold unimaginable power, power that could do humanity good.',
+    'I was too late.',
+  ],
+  goal: [
+    'All she left me was her pendant ... and her notebook. On every page, the same name was circled.',
+    '"The mother of all slimes. Every slime is born of her goo, and her goo can transmute anything."',
+  ],
+  note: 'Below it, underlined:',
+  question: 'Even death?',
+  hunt: 'Somewhere in this forest, the mother is hiding. So I hunt her children, harder than ever. Until she comes for me.',
 });
+// the last line of the story is the blow, the last line of the goal is her notebook, whose name is circled on every page
+const told = story.story.slice(0, -1);
+const blow = story.story.at(-1);
+const left = story.goal.slice(0, -1);
+const notebook = (story.goal.at(-1) ?? '').replace(/^["„“]|["“”]$/g, '');
+const named = notebook.indexOf('. ') + 1;
+const [name, rest] = named > 0 ? [notebook.slice(0, named), notebook.slice(named)] : ['', notebook];
 
 const teasers = [
   { page: 'bestiary', sprite: 'green-slime', art: 'slime', color: '#5fbf4a', title: 'Bestiary', text: 'Know your slimes before they know you.' },
@@ -45,14 +64,22 @@ const teasers = [
       <a class="btn wood" href={url('bestiary')}>Open the bestiary</a>
     </div>
   </div>
-  <div class="book spread">
+  <div class="book spread story">
     <div>
       <h2>Story</h2>
-      <p>{story}</p>
+      <p class="time">{story.time}</p>
+      {told.map((line) => <p>{line}</p>)}
+      {blow && <p class="blow">{blow}</p>}
     </div>
     <div>
       <h2>The goal</h2>
-      <p>{goal}</p>
+      {left.map((line) => <p>{line}</p>)}
+      <blockquote class="notebook">
+        <p>{name && <span class="circled">{name}</span>}{rest}</p>
+        <p class="note">{story.note}</p>
+        <p class="question"><u>{story.question}</u></p>
+      </blockquote>
+      <p class="hunt">{story.hunt}</p>
     </div>
   </div>
   <div class="teasers">
