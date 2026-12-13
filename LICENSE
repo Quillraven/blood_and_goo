@@ -1,0 +1,23 @@
+Blood & Goo - Copyright (c) 2026 Quillraven. All rights reserved.
+
+This license covers this repository and the website built from it, including the
+game's art, data and browser demo that the website shows.
+
+1. No license is granted. Without prior written permission you may not use, copy,
+   modify, merge, publish, distribute, sublicense or sell any part of this repository
+   or the website.
+
+2. No AI use. No part of this repository or the website may be used to train,
+   fine-tune, evaluate or build datasets for machine learning or AI systems, or to
+   generate derivative works with them. The rights holder expressly reserves text and
+   data mining (Art. 4(3) Directive (EU) 2019/790, § 44b(3) UrhG).
+
+3. Third-party assets. Graphics, audio, fonts and other assets by third parties are
+   not covered by this license and remain under their owners' licenses. Some may not
+   be redistributed. Access to this repository or the website grants no right to
+   extract, share or reuse them; obtain them from their original authors.
+
+4. Components under open licenses (e.g. CC BY 4.0, CC0, SIL OFL) keep those licenses;
+   sections 1 and 2 do not restrict them. See README.md, "Credits".
+
+5. Provided "as is", without warranty of any kind.

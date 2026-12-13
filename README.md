@@ -3,14 +3,20 @@
 </h1>
 
 <p align="center">
-  <em>The website of a small retro action game: hunt slimes of increasing rarity and make it back home alive.</em>
+  <em>The website of Blood &amp; Goo, a small retro action game: hunt slimes of increasing rarity and make it back home alive.</em>
 </p>
 
 <p align="center">
   <a href="https://quillraven.github.io/blood_and_goo/"><img alt="Website" src="https://img.shields.io/badge/website-play%20the%20demo-51a878?style=for-the-badge"></a>
-  <a href="https://github.com/Quillraven/blood_and_goo/actions/workflows/deploy.yml"><img alt="Deploy" src="https://img.shields.io/github/actions/workflow/status/Quillraven/blood_and_goo/deploy.yml?style=for-the-badge&label=deploy"></a>
-  <img alt="Astro" src="https://img.shields.io/badge/Astro-7-BC52EE?style=for-the-badge&logo=astro&logoColor=white">
 </p>
+
+**Blood & Goo** is a small retro 2D action game for desktop and browser, built with
+[LibGDX](https://libgdx.com/), Kotlin and [Fleks](https://github.com/Quillraven/Fleks). Take up your sword, hunt slimes in
+timed forest runs, craft equipment from their goo at home and grow stronger with skills and spirit companions, up to the
+mother of all slimes.
+
+> [!NOTE]
+> The story is complete, playable from the intro to the ending. Content and balancing are still changing.
 
 ---
 
@@ -42,32 +48,43 @@
 
 All data and art come straight from the game, so balance changes and new content arrive without touching the site.
 
-## 🛠️ Development
+## 🎮 Controls
 
-Built with [Astro](https://astro.build/) and plain CSS, hosted on GitHub Pages.
+Default keys of the demo, rebindable under Options > Key Bindings:
 
-```bash
-npm install
-npm run export     # data and art of the game into src/generated
-npm run minimap    # forest map, needs Tiled
-npm run demo       # web build of the game into public/game
-npm run dev        # http://localhost:4321/blood_and_goo/
-npm run build      # type check and build into dist/
-```
+| Key        | Action               |
+|------------|----------------------|
+| Arrow keys | Move                 |
+| `Space`    | Attack, interact     |
+| `Ctrl`     | Dash (skill)         |
+| `Shift`    | Run (skill)          |
+| `I`        | Character sheet      |
 
-> [!NOTE]
-> `export`, `minimap` and `demo` need the game in `../slime_slayer` (or `GAME_DIR`). Without them the pages show the
-> placeholders of `src/data`, in the shape that the export writes (`src/data/types.ts`).
-
-## 🚀 Deployment
-
-The site is published by hand: run **Deploy** in the Actions tab (or `gh workflow run deploy.yml`). It takes the current
-`main` of the game. A push here does not deploy.
-
-`.github/workflows/deploy.yml` needs the secret `GAME_DEPLOY_KEY`, the private half of an SSH key that is a read-only
-deploy key of the game's repository. Nothing exported from the game is committed here.
+`Esc` opens the pause menu and closes books; hold it to skip a cutscene.
 
 ## 🙏 Credits
 
-The font is [Ark Pixel](https://github.com/TakWolf/ark-pixel-font) by TakWolf, SIL Open Font License 1.1
-(`public/font/OFL.txt`).
+The site and its demo show the art, music and sound of the game:
+
+- Art assets from [CraftPix.net](https://craftpix.net/) and [itch.io](https://itch.io/) creators, used under their
+  respective licenses.
+- Mushroom slime based on [Slime Boss Pixel Art](https://craftpix.net/product/slime-boss-pixel-art-2d-sprite-for-roguelike-games/)
+  by CraftPix.net ([license](https://craftpix.net/file-licenses/)), recolored.
+- Effects from [750 Effect and FX Pixel All](https://bdragon1727.itch.io/750-effect-and-fx-pixel-all) by BDragon1727.
+- Music from [16-bit Fantasy & Adventure Music Pack](https://xdeviruchi.itch.io/16-bit-fantasy-adventure-music-pack)
+  by xDeviruchi and [High Quality 16-bit Music](https://hydrogene.itch.io/high-quality-16-bit-music) by Hydrogene.
+- Sound effects from [Pixel Combat](https://heltonyan.itch.io/pixelcombat) by Helton Yan and Beto Bezerra, licensed
+  under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), trimmed and converted.
+- Key icons from [Input Prompts Pixel 16×](https://kenney-assets.itch.io/input-prompts-pixel-16) by
+  [Kenney](https://www.kenney.nl/) ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).
+- Some pixel art created or modified with the help of [PixelLab](https://www.pixellab.ai/).
+- [Ark Pixel](https://github.com/TakWolf/ark-pixel-font) font by TakWolf, licensed under the SIL Open Font License 1.1
+  (`public/font/OFL.txt`).
+- Built on the amazing [LibGDX](https://libgdx.com/) framework and its community.
+- Testing, feedback and motivation: the LibGDX Discord, Dom and Valvoorik.
+
+## 📜 License
+
+All rights reserved; use for AI training or text and data mining is not permitted. This covers the website and the
+game's art, data and demo that it shows. Third-party assets remain under their original licenses and some may not be
+redistributed. See [LICENSE](LICENSE).
