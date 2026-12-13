@@ -1,4 +1,6 @@
-<h1 align="center">🩸 Blood &amp; Goo 🟢</h1>
+<h1 align="center">
+  <a href="https://quillraven.github.io/blood_and_goo/"><img alt="Blood &amp; Goo" src="https://quillraven.github.io/blood_and_goo/game/assets/graphic/banner.png" width="510"></a>
+</h1>
 
 <p align="center">
   <em>The website of a small retro action game: hunt slimes of increasing rarity and make it back home alive.</em>
