@@ -101,6 +101,10 @@ dl { display: grid; grid-template-columns: auto 1fr; column-gap: .4rem; font-siz
 .no-scroll { overflow: hidden; }
 .extra { display: none; }
 .sprite.real { max-width: 100%; height: auto; max-height: 100%; object-fit: contain; image-rendering: pixelated; margin-inline: auto; }
+.sprite.idle { image-rendering: pixelated; margin-inline: auto; }
+.teaser .sprite.idle { height: auto; }
+/* the detail window always plays, as touch screens cannot hover */
+:is(a.entry:hover, a.entry:focus-visible, .spirit:hover, .detail) .sprite.idle { animation: idle var(--seconds) steps(var(--frames), jump-none) infinite; }
 .banner { grid-column: 1 / -1; }
 .banner > div { position: relative; width: min(900px, 100%); margin: 0 auto; }
 .banner img { display: block; width: 100%; height: auto; image-rendering: pixelated; }

@@ -1,6 +1,6 @@
 ---
 import { ART, type ArtName } from '../lib/art';
-import { image } from '../lib/generated';
+import { generated, image } from '../lib/generated';
 
 interface Props {
   art: ArtName;
@@ -11,6 +11,9 @@ interface Props {
 
 const { art, name, color = '#a5d944' } = Astro.props;
 const real = name ? image(name) : undefined;
+// creatures come with their idle frames side by side, which play on hover
+const animation = name ? generated<Record<string, { frames: number; seconds: number }>>('animations', {})[name] : undefined;
+const frameWidth = real && animation ? real.width / animation.frames : 0;
 const INK = '#2a170c';
 const rows: string[] = ART[art];
 const width = Math.max(...rows.map((row) => row.length));
@@ -20,7 +23,13 @@ const fill: Record<string, string> = {
 };
 ---
 
-{real ? (
+{real && animation ? (
+  // at three times its size, but no wider or taller than a square frame around it
+  <span
+    class="sprite idle"
+    style={`width:min(${frameWidth * 3}px, 100% * min(1, ${frameWidth / real.height}));aspect-ratio:${frameWidth / real.height};background-image:url(${real.src});background-size:${animation.frames * 100}% 100%;--frames:${animation.frames};--seconds:${animation.seconds}s`}
+  />
+) : real ? (
   <img class="sprite real" src={real.src} width={real.width} height={real.height} style={`width:${real.width * 3}px`} alt="" />
 ) : (
   <svg class="sprite" viewBox={`0 0 ${width} ${rows.length}`} shape-rendering="crispEdges" aria-hidden="true">
