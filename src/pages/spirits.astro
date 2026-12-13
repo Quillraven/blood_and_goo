@@ -1,5 +1,6 @@
 ---
 import Book from '../components/Book.astro';
+import Details from '../components/Details.astro';
 import Sprite from '../components/Sprite.astro';
 import { SPIRITS } from '../data/types';
 import { image } from '../lib/generated';
@@ -7,10 +8,10 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="Spirits">
-  <Book title="Spirits" lead="Unlock companions in the spirit book with XP.">
+  <Book title="Spirits" lead="Unlock companions in the spirit book with XP. Select a spirit for details.">
     <div class="grid spirits">
       {SPIRITS.map((spirit) => (
-        <article class={`spirit el-${spirit.id}`}>
+        <a class={`entry spirit el-${spirit.id}`} href={`#${spirit.id}`} id={spirit.id}>
           <header>
             <div class="portrait"><Sprite art={spirit.id} name={`${spirit.id}-spirit`} color={spirit.color} /></div>
             <div><h2>{spirit.name}</h2><p>{spirit.text}</p><span class="chip">{spirit.cost} XP</span></div>
@@ -23,8 +24,9 @@ import Base from '../layouts/Base.astro';
               <span class="chip">{skill.cost} XP</span><span class="chip">Max level {skill.maxLevel}</span>
             </div>
           ))}
-        </article>
+        </a>
       ))}
     </div>
+    <Details />
   </Book>
 </Base>

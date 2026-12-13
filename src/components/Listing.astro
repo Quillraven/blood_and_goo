@@ -1,4 +1,6 @@
 ---
+import Details from './Details.astro';
+
 // Searchable, filterable grid of entries; each entry names its filter in data-tag.
 interface Props {
   name: string;
@@ -16,9 +18,6 @@ const { name, filters } = Astro.props;
 </div>
 <div class="grid"><slot /></div>
 <p class="empty" hidden>Nothing found. Try another word.</p>
-<dialog class="details" aria-label="Details">
-  <form method="dialog"><button class="btn wood">Close</button></form>
-  <div></div>
-</dialog>
+<Details />
 
 <script src="../scripts/listing.ts"></script>
