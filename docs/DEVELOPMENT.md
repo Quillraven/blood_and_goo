@@ -21,4 +21,5 @@ The site is published by hand: run **Deploy** in the Actions tab (or `gh workflo
 `main` of the game. A push here does not deploy.
 
 `.github/workflows/deploy.yml` needs the secret `GAME_DEPLOY_KEY`, the private half of an SSH key that is a read-only
-deploy key of the game's repository. Nothing exported from the game is committed here.
+deploy key of the game's repository. It is a secret of the environment `game-source`, which only admits `main`, so a
+workflow run from another branch cannot read it. Nothing exported from the game is committed here.

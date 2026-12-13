@@ -3,10 +3,8 @@ name: Deploy
 on:
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+# each job gets only what it needs: the build runs npm and Gradle code, so it must not be able to publish
+permissions: {}
 
 concurrency:
   group: pages
@@ -15,6 +13,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    # holds GAME_DEPLOY_KEY; the environment only admits main, so a workflow changed on another branch never sees the key
+    environment: game-source
     env:
       GAME_DIR: game
     steps:
@@ -23,7 +25,8 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      # no install scripts: no package code runs on the runner that later holds the key
+      - run: npm ci --ignore-scripts
       # the game is private; its data and art only exist in this build and on the published site
       - uses: actions/checkout@v7
         with:
@@ -54,6 +57,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
