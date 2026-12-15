@@ -104,7 +104,7 @@
     "damage": null,
     "xp": null,
     "drops": null,
-    "ability": null,
+    "ability": "Crystalize",
     "text": null,
     "rarity": null
   },
@@ -117,7 +117,7 @@
     "damage": null,
     "xp": null,
     "drops": null,
-    "ability": null,
+    "ability": "Burn",
     "text": null,
     "rarity": null
   },
@@ -130,7 +130,7 @@
     "damage": null,
     "xp": null,
     "drops": null,
-    "ability": null,
+    "ability": "Poison Spikes, Spore Bloom, Root Snare",
     "text": null,
     "rarity": null
   },
@@ -143,7 +143,7 @@
     "damage": null,
     "xp": null,
     "drops": null,
-    "ability": null,
+    "ability": "Meditate, Rage, Roar, Summon, Matriarch",
     "text": null,
     "rarity": null
   }

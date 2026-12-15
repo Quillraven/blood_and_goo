@@ -8,7 +8,7 @@ import Base from '../layouts/Base.astro';
 
 <Base title="Bestiary">
   <Book title="Bestiary" lead="Select a slime for details.">
-    <Listing name="bestiary" filters={['regular', 'boss']}>
+    <Listing name="bestiary" filters={['common', 'magic', 'rare', 'unique', 'boss']}>
       {SLIMES.map((slime) => <SlimeCard slime={slime} />)}
     </Listing>
   </Book>
