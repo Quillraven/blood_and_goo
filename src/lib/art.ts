@@ -8,6 +8,8 @@ export const ART = {
   wind: ['............', '...XXXXXX...', '..XoooooooX.', '.Xoo++++ooX.', 'XoobwoobwoX.', 'XoobboobboX.', '.XooooooooX.', '..XXoooooX..', '.XooXXXXX...', '..XX..XooX..', '.......XX...'],
   water: ['.....XX.....', '....XooX....', '...Xo+ooX...', '..Xo++oooX..', '.Xo++ooooX..', '.XobwoobwoX.', 'XoobboobboX.', 'XooooooooooX', '.XooooooooX.', '..XXooooXX..', '....XXXX....'],
   nature: ['...XX..XX...', '..XggXXggX..', '...XggggX...', '....XggX....', '..XXXXXXXX..', '.Xoo++ooooX.', '.XobwoobwoX.', '.XobboobboX.', '.XooooooooX.', '..XooooooX..', '...XXXXXX...'],
+  essence: ['....XX....', '...XooX...', '..XooooX..', '..Xo+ooX..', '.Xo++oooX.', '.Xo+ooooX.', 'XXo+ooooOX', 'Xo+oooooOX', 'Xo+ooooooX', 'XoooooooOX', 'XXooooooOX', '.XXoooooXX', '..XXOOOXX.', '...XXXXX..', '....XX....'],
+  goo: ['....XXXX....', '..XXooooXX..', '.Xo++ooooOX.', 'Xo++ooooooOX', 'XoooooooooOX', 'XOooooooooOX', '.XXOOOOOOXX.', '...XXXXXX...'],
   cap: ['..........', '...XXXX...', '..Xo++oX..', '.Xo+ooooX.', '.XooooooX.', 'XXXXXXXXXX', 'XOOOOOOOOX', '.XXXXXXXX.'],
   armor: ['.XX....XX.', 'XooXXXXooX', 'Xo+ooooooX', 'XXo++oooXX', '.Xo+ooooX.', '.XooooooX.', '.XOOOOOOX.', '..XXXXXX..'],
   sword: ['........XX', '.......X+X', '......X+oX', '.....X+oX.', '.X..X+oX..', '.XXX+oX...', '..XXoX....', '..XXXX....', '.XO..XX...', 'XX........'],
@@ -20,3 +22,16 @@ export const ART = {
 } satisfies Record<string, string[]>;
 
 export type ArtName = keyof typeof ART;
+
+/** Placeholder art of the items of a recipe that the game sprites replace, by their equipment slot. */
+export const SLOT_ART: Record<string, ArtName> = { Head: 'cap', Body: 'armor', Gloves: 'armor', Boots: 'armor', Weapon: 'sword', Shield: 'shield' };
+
+/** Generic stand-ins for "any item of this group" in a recipe: the shape of the item without its details. */
+export const ANY: Record<string, { art: ArtName; label: string }> = {
+  'any-essence': { art: 'essence', label: 'any essence' },
+  'any-goo': { art: 'goo', label: 'any goo' },
+  'any-armor': { art: 'armor', label: 'any armor piece' },
+  'any-weapon': { art: 'sword', label: 'any weapon' },
+  'any-shield': { art: 'shield', label: 'any shield' },
+  'any-gear': { art: 'cap', label: 'any gear' },
+};

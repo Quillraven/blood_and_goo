@@ -93,7 +93,12 @@ dl { display: grid; grid-template-columns: auto 1fr; column-gap: .4rem; font-siz
 .drops ul { list-style: none; margin-top: .15rem; } .drops li { position: relative; padding-left: 1.1em; } .drops li::before { content: "•"; position: absolute; left: 0; }
 .item .body { display: grid; grid-template-columns: 56px 1fr auto; gap: .8rem; align-items: center; padding: .8rem; flex: 1; }
 .item strong { font-size: 20px; } .item p { font-size: 14px; }
-.recipe { display: grid; grid-template-columns: repeat(3, 30px); grid-auto-rows: 30px; gap: 2px; padding: 4px; background: var(--wood); border-radius: 4px; }
+.recipe { display: grid; grid-template-columns: repeat(3, 36px); grid-auto-rows: 36px; gap: 2px; padding: 4px; background: var(--wood); border-radius: 4px; }
+.grid > .group { font-size: 30px; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; padding-top: .6rem; border-bottom: 3px solid var(--wood); }
+.group small { font-size: 16px; font-weight: normal; }
+.recipe i { position: relative; }
+.recipe i .sprite { position: absolute; inset: 2px; width: calc(100% - 4px) !important; height: calc(100% - 4px) !important; max-width: none; max-height: none; object-fit: contain; margin: 0; }
+.recipe i.any { opacity: .75; }
 .recipe i { display: grid; place-items: center; padding: 3px; background: var(--parch); font: 20px Ark, monospace; }
 .skill .body { display: flex; flex-direction: column; gap: .7rem; padding: .8rem; flex: 1; }
 .meta { margin-top: auto; }

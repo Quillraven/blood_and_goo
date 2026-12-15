@@ -1,0 +1,26 @@
+---
+import RecipeGrid from './RecipeGrid.astro';
+import Sprite from './Sprite.astro';
+import type { Recipe } from '../data/types';
+import { ANY, SLOT_ART } from '../lib/art';
+
+const { recipe } = Astro.props as { recipe: Recipe };
+const generic = ANY[recipe.art];
+---
+
+<a class="entry item" href={`#${recipe.id}`} id={recipe.id} data-tag={recipe.group}>
+  <h3>{recipe.name}{recipe.slot && <em>{recipe.slot}</em>}</h3>
+  <div class="body">
+    <div class="portrait">
+      {generic
+        ? <Sprite art={generic.art} color="#aab0b8" />
+        : <Sprite art={SLOT_ART[recipe.slot] ?? 'leaf'} name={recipe.art} />}
+    </div>
+    <div>
+      {recipe.bonus && <strong>{recipe.bonus}</strong>}
+      <p>{recipe.text}</p>
+      {recipe.requires && <span class="chip">Needs {recipe.requires}</span>}
+    </div>
+    <RecipeGrid recipe={recipe} />
+  </div>
+</a>

@@ -1,6 +1,7 @@
 const book = document.querySelector<HTMLElement>('.book')!;
 const search = book.querySelector<HTMLInputElement>('input[type=search]')!;
 const entries = [...book.querySelectorAll<HTMLElement>('.grid > .entry')];
+const headings = [...book.querySelectorAll<HTMLElement>('.grid > .group')];
 const buttons = [...book.querySelectorAll<HTMLButtonElement>('[data-filter]')];
 let filter = 'all';
 
@@ -9,6 +10,8 @@ function apply() {
   entries.forEach((entry) => {
     entry.hidden = !(filter === 'all' || entry.dataset.tag === filter) || !entry.textContent!.toLowerCase().includes(term);
   });
+  // a heading stays while an entry of its group shows
+  headings.forEach((heading) => { heading.hidden = !entries.some((entry) => !entry.hidden && entry.dataset.tag === heading.dataset.group); });
   book.querySelector<HTMLElement>('.empty')!.hidden = entries.some((entry) => !entry.hidden);
 }
 

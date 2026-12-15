@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { title } = Astro.props;
-const pages = { '': 'Home', demo: 'Play', bestiary: 'Bestiary', items: 'Items', forest: 'Forest', spirits: 'Spirits', abilities: 'Abilities' };
+const pages = { '': 'Home', demo: 'Play', bestiary: 'Bestiary', alchemy: 'Alchemy', forest: 'Forest', spirits: 'Spirits', abilities: 'Abilities' };
 const current = Astro.url.pathname.replace(/\/$/, '');
 // the game's frames around cards and buttons, if it was exported
 const frame = image('frame1');

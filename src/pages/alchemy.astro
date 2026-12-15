@@ -1,0 +1,26 @@
+---
+import Book from '../components/Book.astro';
+import Listing from '../components/Listing.astro';
+import RecipeCard from '../components/RecipeCard.astro';
+import { RECIPES, type Recipe } from '../data/types';
+import Base from '../layouts/Base.astro';
+
+// the pages of the alchemy book in the game
+const groups: { id: Recipe['group']; title: string; text: string }[] = [
+  { id: 'recipes', title: 'Recipes', text: 'Lay the ingredients out in the grid to craft gear, rings and amulets.' },
+  { id: 'transmute', title: 'Transmute', text: 'Turn essences into the essence of another element.' },
+  { id: 'infuse', title: 'Infuse', text: 'Add the power or protection of an element to your gear.' },
+  { id: 'salvage', title: 'Salvage', text: 'Break gear down into ingredients again.' },
+];
+---
+
+<Base title="Alchemy">
+  <Book title="Alchemy" lead="Question marks are secrets you discover in the game. A grey shape stands for any item of its kind.">
+    <Listing name="recipes" filters={groups.map((group) => group.id)}>
+      {groups.flatMap((group) => [
+        <h2 class="group" data-group={group.id}>{group.title}<small>{group.text}</small></h2>,
+        ...RECIPES.filter((recipe) => recipe.group === group.id).map((recipe) => <RecipeCard recipe={recipe} />),
+      ])}
+    </Listing>
+  </Book>
+</Base>

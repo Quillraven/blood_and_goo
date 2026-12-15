@@ -1,9 +1,8 @@
 // Contract between the pages and the game data exporter. `null` means "not revealed" and renders as ???.
-import items from './items.json';
+import recipes from './recipes.json';
 import skills from './skills.json';
 import slimes from './slimes.json';
 import spirits from './spirits.json';
-import type { ArtName } from '../lib/art';
 import { generated } from '../lib/generated';
 
 export type Element = 'fire' | 'wind' | 'nature' | 'water' | 'neutral';
@@ -23,18 +22,20 @@ export interface Slime {
   text: string | null;
 }
 
-export interface Item {
+/** A recipe of the alchemy book; `group` is the lower case title of its page. */
+export interface Recipe {
   id: string;
+  group: 'recipes' | 'transmute' | 'infuse' | 'salvage';
   name: string;
-  /** Placeholder sprite and its colour. */
-  art?: ArtName;
-  color?: string;
   slot: string;
+  /** Sprite of the result, or `any-<group>` for a generic one. */
+  art: string;
   bonus: string | null;
   text: string;
-  craftable: boolean;
-  /** The craft grid cells row by row; null for a craftable item means the recipe is a secret. */
-  recipe: (string | null)[] | null;
+  requires: string | null;
+  known: boolean;
+  /** The craft grid cells row by row: a sprite name, `any-<group>`, `?` for a secret ingredient or null. */
+  cells: (string | null)[];
 }
 
 export interface SpellSkill {
@@ -61,6 +62,6 @@ export interface Skill extends SpellSkill {
 }
 
 export const SLIMES = generated('slimes', slimes as Slime[]);
-export const ITEMS = generated('items', items as Item[]);
+export const RECIPES = generated('recipes', recipes as Recipe[]);
 export const SPIRITS = generated('spirits', spirits as Spirit[]);
 export const SKILLS = generated('skills', skills as Skill[]);

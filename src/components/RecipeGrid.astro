@@ -1,16 +1,24 @@
 ---
 import Sprite from './Sprite.astro';
-import type { Item } from '../data/types';
-import { ART, type ArtName } from '../lib/art';
+import type { Recipe } from '../data/types';
+import { ANY, ART, type ArtName } from '../lib/art';
 
-const { recipe } = Astro.props as { recipe: Item['recipe'] };
+const { recipe } = Astro.props as { recipe: Recipe };
 const colors: Record<string, string> = { leaf: '#5fbf4a', rock: '#a0a7b4', root: '#c9925a', branch: '#8a5a33', mushroom: '#d9534f' };
+const ANY_COLOR = '#aab0b8';
+const label = (cell: string) => (cell === '?' ? 'secret' : ANY[cell]?.label ?? cell.replace(/-/g, ' '));
 
-// 3x4 like the in-game craft book
-const cells: (string | null)[] = recipe ?? Array(12).fill(null);
-const label = recipe ? `Recipe: ${[...new Set(recipe.filter(Boolean))].join(', ')}` : 'Secret recipe';
+// 3x4 like the craft grid of the game
+const names = [...new Set(recipe.cells.filter((cell): cell is string => !!cell))];
+const description = recipe.known ? `Recipe: ${names.map(label).join(', ')}` : 'Secret recipe';
 ---
 
-<div class="recipe" role="img" aria-label={label}>
-  {cells.map((ingredient) => <i>{!recipe ? '?' : ingredient && <Sprite art={ingredient in ART ? (ingredient as ArtName) : 'leaf'} name={ingredient} color={colors[ingredient]} />}</i>)}
+<div class="recipe" role="img" aria-label={description}>
+  {recipe.cells.map((cell) => (
+    <i class:list={{ any: cell && cell in ANY }} title={cell && recipe.known ? label(cell) : undefined}>
+      {cell === '?' ? '?' : cell && (cell in ANY
+        ? <Sprite art={ANY[cell].art} color={ANY_COLOR} />
+        : <Sprite art={cell in ART ? (cell as ArtName) : 'leaf'} name={cell} color={colors[cell]} />)}
+    </i>
+  ))}
 </div>
