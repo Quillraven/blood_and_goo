@@ -15,7 +15,7 @@ const groups: { id: Recipe['group']; title: string; text: string }[] = [
 ---
 
 <Base title="Alchemy">
-  <Book title="Alchemy" lead="Question marks are secrets you discover in the game. A grey shape stands for any item of its kind.">
+  <Book title="Alchemy" lead="Question marks are secrets you discover in the game. A faded slot icon stands for any equipment of its kind.">
     <Listing name="recipes" filters={groups.map((group) => group.id)}>
       {groups.flatMap((group) => [
         <h2 class="group" data-group={group.id}>{group.title}<small>{group.text}</small></h2>,

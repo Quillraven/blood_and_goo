@@ -1,12 +1,16 @@
 ---
 import Sprite from './Sprite.astro';
 import type { Recipe } from '../data/types';
-import { ANY, ART, type ArtName } from '../lib/art';
+import { ART, type ArtName } from '../lib/art';
 
 const { recipe } = Astro.props as { recipe: Recipe };
 const colors: Record<string, string> = { leaf: '#5fbf4a', rock: '#a0a7b4', root: '#c9925a', branch: '#8a5a33', mushroom: '#d9534f' };
-const ANY_COLOR = '#aab0b8';
-const label = (cell: string) => (cell === '?' ? 'secret' : ANY[cell]?.label ?? cell.replace(/-/g, ' '));
+// any gear cycles through the placeholder icons of the equipment slots, like the craft book of the game
+const CYCLES: Record<string, string[]> = {
+  'any-gear': ['head', 'body', 'gloves', 'boots', 'weapon', 'shield'].map((slot) => `slot-${slot}`),
+  'any-goo': ['green', 'undead', 'fire', 'frost', 'bomb', 'lightning'].map((element) => `${element}-goo`),
+};
+const label = (cell: string) => (cell === '?' ? 'secret' : cell === 'any-gear' ? 'any gear' : cell === 'any-goo' ? 'any goo' : cell.replace(/-/g, ' '));
 
 // 3x4 like the craft grid of the game
 const names = [...new Set(recipe.cells.filter((cell): cell is string => !!cell))];
@@ -15,10 +19,10 @@ const description = recipe.known ? `Recipe: ${names.map(label).join(', ')}` : 'S
 
 <div class="recipe" role="img" aria-label={description}>
   {recipe.cells.map((cell) => (
-    <i class:list={{ any: cell && cell in ANY }} title={cell && recipe.known ? label(cell) : undefined}>
-      {cell === '?' ? '?' : cell && (cell in ANY
-        ? <Sprite art={ANY[cell].art} color={ANY_COLOR} />
-        : <Sprite art={cell in ART ? (cell as ArtName) : 'leaf'} name={cell} color={colors[cell]} />)}
+    <i class:list={{ ghost: cell === 'any-gear' || cell?.startsWith('slot-') }} title={cell && recipe.known ? label(cell) : undefined}>
+      {cell === '?' ? '?' : cell && cell in CYCLES
+        ? CYCLES[cell].map((name, index) => <span class="cycle" style={`--step:${index};--steps:${CYCLES[cell].length}`}><Sprite art="armor" name={name} /></span>)
+        : cell && <Sprite art={cell in ART ? (cell as ArtName) : 'leaf'} name={cell} color={colors[cell]} />}
     </i>
   ))}
 </div>

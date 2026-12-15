@@ -36,6 +36,8 @@ export interface Recipe {
   known: boolean;
   /** The craft grid cells row by row: a sprite name, `any-<group>`, `?` for a secret ingredient or null. */
   cells: (string | null)[];
+  /** Color of the element glow behind the result. */
+  glow?: string;
 }
 
 export interface SpellSkill {

@@ -25,13 +25,3 @@ export type ArtName = keyof typeof ART;
 
 /** Placeholder art of the items of a recipe that the game sprites replace, by their equipment slot. */
 export const SLOT_ART: Record<string, ArtName> = { Head: 'cap', Body: 'armor', Gloves: 'armor', Boots: 'armor', Weapon: 'sword', Shield: 'shield' };
-
-/** Generic stand-ins for "any item of this group" in a recipe: the shape of the item without its details. */
-export const ANY: Record<string, { art: ArtName; label: string }> = {
-  'any-essence': { art: 'essence', label: 'any essence' },
-  'any-goo': { art: 'goo', label: 'any goo' },
-  'any-armor': { art: 'armor', label: 'any armor piece' },
-  'any-weapon': { art: 'sword', label: 'any weapon' },
-  'any-shield': { art: 'shield', label: 'any shield' },
-  'any-gear': { art: 'cap', label: 'any gear' },
-};
