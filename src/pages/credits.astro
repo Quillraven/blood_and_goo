@@ -1,0 +1,23 @@
+---
+import Book from '../components/Book.astro';
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+
+<Base title="Credits">
+  <Book title="Credits" lead="The art, music and sound of the game come from these creators.">
+    <ul class="credits">
+      <li>Art assets from <a href="https://craftpix.net/">CraftPix.net</a> and <a href="https://itch.io/">itch.io</a> creators, used under their respective licenses.</li>
+      <li>Mushroom slime based on <a href="https://craftpix.net/product/slime-boss-pixel-art-2d-sprite-for-roguelike-games/">Slime Boss Pixel Art</a> by CraftPix.net (<a href="https://craftpix.net/file-licenses/">license</a>), recolored.</li>
+      <li>Item icons from <a href="https://craftpix.net/product/1000-rpg-icons-pixel-art-pack/">1000+ RPG Icons Pixel Art Pack</a> by Clockwork Raven Studios on CraftPix.net (<a href="https://craftpix.net/file-licenses/">license</a>).</li>
+      <li>Effects from <a href="https://bdragon1727.itch.io/750-effect-and-fx-pixel-all">750 Effect and FX Pixel All</a> by BDragon1727.</li>
+      <li>Music from <a href="https://xdeviruchi.itch.io/16-bit-fantasy-adventure-music-pack">16-bit Fantasy &amp; Adventure Music Pack</a> by xDeviruchi and <a href="https://hydrogene.itch.io/high-quality-16-bit-music">High Quality 16-bit Music</a> by Hydrogene.</li>
+      <li>Sound effects from <a href="https://heltonyan.itch.io/pixelcombat">Pixel Combat</a> by Helton Yan and Beto Bezerra, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, trimmed and converted.</li>
+      <li>Key icons from <a href="https://kenney-assets.itch.io/input-prompts-pixel-16">Input Prompts Pixel 16×</a> by <a href="https://www.kenney.nl/">Kenney</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</li>
+      <li>Some pixel art created or modified with the help of <a href="https://www.pixellab.ai/">PixelLab</a>.</li>
+      <li><a href="https://github.com/TakWolf/ark-pixel-font">Ark Pixel</a> font by TakWolf, licensed under the <a href={url('font/OFL.txt')}>SIL Open Font License 1.1</a>.</li>
+      <li>Built on the amazing <a href="https://libgdx.com/">LibGDX</a> framework and its community.</li>
+      <li>Testing, feedback and motivation: the LibGDX Discord, Dom and Valvoorik.</li>
+    </ul>
+  </Book>
+</Base>

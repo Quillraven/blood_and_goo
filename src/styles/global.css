@@ -151,6 +151,9 @@ kbd { display: inline-block; font-size: 20px; margin-right: .5rem; padding: .1re
 .details::backdrop { background: #10080399; backdrop-filter: blur(3px); }
 .details form { text-align: right; margin-bottom: .8rem; }
 .detail > p { padding: .6rem .7rem; }
+footer a { text-decoration: underline; }
+.credits { display: grid; gap: .8rem; padding-left: 1.2rem; }
+.credits a { text-decoration: underline; }
 footer { text-align: center; padding: 2rem 1rem 1rem; font-size: 13px; color: #fff; text-shadow: 1px 1px 0 var(--ink); }
 
 em { font-family: inherit; }

@@ -36,7 +36,7 @@ const frames = frame && button ? `--frame:url(${frame.src});--button:url(${butto
       </nav>
     </header>
     <main id="main"><slot /></main>
-    <footer>{!frames && <>Placeholder texts and art &middot; </>}&copy; Quillraven</footer>
+    <footer>{!frames && <>Placeholder texts and art &middot; </>}&copy; Quillraven &middot; <a href={url('credits')}>Credits</a></footer>
     <script>
       const nav = document.querySelector('nav')!;
       const menu = document.querySelector('.menu-toggle')!;

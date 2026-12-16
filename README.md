@@ -75,6 +75,8 @@ The site and its demo show the art, music and sound of the game:
   by xDeviruchi and [High Quality 16-bit Music](https://hydrogene.itch.io/high-quality-16-bit-music) by Hydrogene.
 - Sound effects from [Pixel Combat](https://heltonyan.itch.io/pixelcombat) by Helton Yan and Beto Bezerra, licensed
   under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), trimmed and converted.
+- Item icons from [1000+ RPG Icons Pixel Art Pack](https://craftpix.net/product/1000-rpg-icons-pixel-art-pack/) by
+  Clockwork Raven Studios on CraftPix.net ([license](https://craftpix.net/file-licenses/)).
 - Key icons from [Input Prompts Pixel 16×](https://kenney-assets.itch.io/input-prompts-pixel-16) by
   [Kenney](https://www.kenney.nl/) ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).
 - Some pixel art created or modified with the help of [PixelLab](https://www.pixellab.ai/).
