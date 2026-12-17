@@ -4,6 +4,8 @@ dist/
 # exported from the licensed game at build time
 src/generated/
 public/game/
+# version of the game's gradle.properties, read by the game's update check
+public/version.json
 # the game's checkout during deployment
 game/
 # throwaway design mocks

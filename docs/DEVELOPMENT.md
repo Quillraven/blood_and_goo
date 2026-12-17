@@ -7,6 +7,7 @@ npm install
 npm run export     # data and art of the game into src/generated
 npm run minimap    # forest map, needs Tiled
 npm run demo       # web build of the game into public/game
+npm run version-json # public/version.json with the gameVersion of the game, read by its update check
 npm run dev        # http://localhost:4321/blood_and_goo/
 npm run build      # type check and build into dist/
 ```

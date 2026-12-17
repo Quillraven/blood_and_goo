@@ -40,6 +40,7 @@ jobs:
           distribution: zulu
           java-version: 17
       - run: npm run export
+      - run: npm run version-json
       - run: npm run demo
       - name: Render the forest map
         # the site still builds without the map, the run shows the failure

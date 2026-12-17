@@ -8,6 +8,7 @@
     "preview": "astro preview",
     "export": "cd ${GAME_DIR:-../slime_slayer} && ./gradlew --quiet :tool:exportWebData --args=\"$OLDPWD/src/generated\"",
     "demo": "cd ${GAME_DIR:-../slime_slayer} && ./gradlew --quiet :teavm:gdx_teavm_web_wasm_build && rm -rf \"$OLDPWD/public/game\" && cp -r teavm/build/dist/wasm/webapp \"$OLDPWD/public/game\"",
+    "version-json": "v=$(sed -n 's/^gameVersion=//p' ${GAME_DIR:-../slime_slayer}/gradle.properties) && test -n \"$v\" && printf '{\"version\":\"%s\"}\\n' \"$v\" > public/version.json",
     "minimap": "mkdir -p src/generated && tmxrasterizer --tilesize 4 --hide-layer boss --hide-layer quest ${GAME_DIR:-../slime_slayer}/assets/map/forest.tmj src/generated/forest-minimap.png"
   },
   "dependencies": {
