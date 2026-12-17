@@ -22,6 +22,7 @@ const frames = frame && button ? `--frame:url(${frame.src});--button:url(${butto
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Blood & Goo, a small retro action game about hunting slimes." />
+    <link rel="icon" type="image/png" href={url('favicon.png')} />
     <title>{title ? `${title} · Blood & Goo` : 'Blood & Goo'}</title>
   </head>
   <body class:list={{ 'game-frames': frames }} style={frames}>

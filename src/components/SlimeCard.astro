@@ -11,7 +11,7 @@ const abilities = slime.ability?.split(', ') ?? [];
   <div class="body">
     <div class="portrait"><Sprite art={slime.boss ? 'boss' : 'slime'} name={slime.id} color={slime.color} /></div>
     <dl><dt>HP</dt><dd>{slime.hp ?? '???'}</dd><dt>DMG</dt><dd>{slime.damage ?? '???'}</dd><dt>XP</dt><dd>{slime.xp ?? '???'}</dd></dl>
-    <div class="drops"><b>Drops</b><ul>{(slime.drops ?? ['???']).map((drop) => <li>{drop}</li>)}</ul></div>
+    {slime.drops?.length !== 0 && <div class="drops"><b>Drops</b><ul>{(slime.drops ?? ['???']).map((drop) => <li>{drop}</li>)}</ul></div>}
   </div>
   <p>{slime.text ?? '???'}</p>
   <div class="extra drops"><b>{abilities.length > 1 ? 'Special abilities' : 'Special ability'}</b><ul>{(abilities.length ? abilities : ['none']).map((name) => <li>{name}</li>)}</ul></div>
