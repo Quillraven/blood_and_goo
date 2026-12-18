@@ -6,21 +6,24 @@ import { SLOT_ART } from '../lib/art';
 import { image } from '../lib/generated';
 
 const { recipe } = Astro.props as { recipe: Recipe };
+// the value stays with the last word of its name when a bonus wraps
+const bonuses = recipe.bonus?.split(', ').map((bonus) => bonus.replace(/ (?=\S+$)/, '\u00a0')) ?? [];
 const halo = recipe.glow ? image('item-glow') : undefined;
 ---
 
 <a class="entry item" href={`#${recipe.id}`} id={recipe.id} data-tag={recipe.group}>
   <h3>{recipe.name}{recipe.slot && <em>{recipe.slot}</em>}</h3>
   <div class="body">
-    <div class="portrait">
-      {halo && <span class="glow" style={`--glow:${recipe.glow};--halo:url(${halo.src})`} />}
-      <Sprite art={SLOT_ART[recipe.slot] ?? 'leaf'} name={recipe.art} />
-    </div>
-    <div>
-      {recipe.bonus && <strong>{recipe.bonus}</strong>}
-      <p>{recipe.text}</p>
-      {recipe.requires && <span class="chip">Needs {recipe.requires}</span>}
+    <div class="info">
+      <div class="portrait">
+        {halo && <span class="glow" style={`--glow:${recipe.glow};--halo:url(${halo.src})`} />}
+        <Sprite art={SLOT_ART[recipe.slot] ?? 'leaf'} name={recipe.art} />
+      </div>
+      <div class="drops">
+        {bonuses.length > 0 && <><b>{bonuses.length > 1 ? 'Bonuses' : 'Bonus'}</b><ul>{bonuses.map((bonus) => <li>{bonus}</li>)}</ul></>}
+      </div>
     </div>
     <RecipeGrid recipe={recipe} />
   </div>
+  <p>{recipe.text}{recipe.requires && <span class="chip">Needs {recipe.requires}</span>}</p>
 </a>
