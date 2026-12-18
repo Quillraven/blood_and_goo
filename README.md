@@ -28,11 +28,11 @@ mother of all slimes.
 > **I was too late.**
 >
 > All she left me was her pendant, a drop of her blood sealed inside ... and her notebook. On every page, the same name was circled:
-> *"The mother of all slimes. Every slime is born of her goo, and her goo can transmute anything."*
+> *"The mother of all slimes. Every slime is born of her goo, and her goo can pay any price."*
 >
 > Below it, underlined:
 >
-> <h3 align="center"><ins>Even death?</ins></h3>
+> <h3 align="center"><ins>Even for a life?</ins></h3>
 >
 > Somewhere in this forest, the mother is hiding. Her goo and my wife's blood might be worth a life. So I hunt her children. Until she comes for me.
 
