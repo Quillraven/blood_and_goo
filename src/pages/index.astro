@@ -2,7 +2,7 @@
 import Sprite from '../components/Sprite.astro';
 import Base from '../layouts/Base.astro';
 import { generated, image } from '../lib/generated';
-import { url } from '../lib/url';
+import { ITCH_URL, url } from '../lib/url';
 
 const banner = image('banner');
 const slime = image('banner-slime');
@@ -11,18 +11,18 @@ const slimes = generated<{ left: number; top: number; width: number; height: num
 const story = generated('story', {
   time: '8 months ago...',
   story: [
-    'We moved into the forest because of the slimes, to study them up close.',
+    'My wife and I moved into the forest to study its slimes up close.',
     'She was a gifted alchemist. I was just a beginner, and not a very skilled one.',
-    'She believed that slimes hold unimaginable power, power that could do humanity good.',
+    'Alchemy takes as much as it gives. But slime goo, she believed, could pay any price.',
     'I was too late.',
   ],
   goal: [
-    'All she left me was her pendant ... and her notebook. On every page, the same name was circled.',
+    'All she left me was her pendant, a drop of her blood sealed inside ... and her notebook. On every page, the same name was circled.',
     '"The mother of all slimes. Every slime is born of her goo, and her goo can transmute anything."',
   ],
   note: 'Below it, underlined:',
   question: 'Even death?',
-  hunt: 'Somewhere in this forest, the mother is hiding. So I hunt her children, harder than ever. Until she comes for me.',
+  hunt: 'Somewhere in this forest, the mother is hiding. Her goo and my wife\'s blood might be worth a life. So I hunt her children. Until she comes for me.',
 });
 // the last line of the story is the blow, the last line of the goal is her notebook, whose name is circled on every page
 const told = story.story.slice(0, -1);
@@ -61,6 +61,7 @@ const teasers = [
     <p>A small retro action game. Hunt slimes of increasing rarity and make it back home alive.</p>
     <div class="cta">
       <a class="btn" href={url('demo')}>&#9654; Play the demo</a>
+      <a class="btn" href={ITCH_URL}>Get the full game</a>
       <a class="btn wood" href={url('bestiary')}>Open the bestiary</a>
     </div>
   </div>

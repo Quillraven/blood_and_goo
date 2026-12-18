@@ -2,7 +2,7 @@
 import Book from '../components/Book.astro';
 import Sprite from '../components/Sprite.astro';
 import Base from '../layouts/Base.astro';
-import { url } from '../lib/url';
+import { ITCH_URL, url } from '../lib/url';
 import { existsSync } from 'node:fs';
 
 // the web build of the game, copied there before the build; absent without access to the game
@@ -12,7 +12,7 @@ const controls = [['Arrows', 'Move'], ['Space', 'Attack, interact'], ['Ctrl', 'D
 ---
 
 <Base title="Play">
-  <Book title="Play the demo" lead="The browser demo ends after six hunts. A keyboard is needed.">
+  <Book title="Play the demo" lead="The browser demo ends after eight hunts. A keyboard is needed.">
     {hasDemo ? (
       <div class="game">
         <button type="button" class="btn load" data-src={url('game/index.html')}>&#9654; Load the demo</button>
@@ -23,8 +23,10 @@ const controls = [['Arrows', 'Move'], ['Space', 'Attack, interact'], ['Ctrl', 'D
         <button type="button" class="btn wood" data-mode="fullscreen">Fullscreen</button>
       </div>
     ) : (
-      <div class="game"><Sprite art="slime" color="#5fbf4a" /><p>The demo arrives here soon.</p></div>
+      <div class="game"><Sprite art="slime" color="#5fbf4a" /><p>The demo is not available right now.</p></div>
     )}
+    <p class="lead">Enjoying the hunt? The full game has no hunt limit and the whole story, for Windows and Linux.</p>
+    <div class="cta" style="margin-bottom:1.5rem"><a class="btn" href={ITCH_URL}>Get the full game on itch.io</a></div>
     <ul class="controls">{controls.map(([key, action]) => <li><kbd>{key}</kbd>{action}</li>)}</ul>
   </Book>
 </Base>

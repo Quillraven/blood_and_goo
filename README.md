@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://quillraven.github.io/blood_and_goo/"><img alt="Website" src="https://img.shields.io/badge/website-play%20the%20demo-51a878?style=for-the-badge"></a>
+  <a href="https://quillraven.itch.io/blood-goo"><img alt="Full game on itch.io" src="https://img.shields.io/badge/itch.io-get%20the%20full%20game-fa5c5c?style=for-the-badge&logo=itchdotio&logoColor=white"></a>
 </p>
 
 **Blood & Goo** is a small retro 2D action game for desktop and browser, built with
@@ -16,37 +17,38 @@ timed forest runs, craft equipment from their goo at home and grow stronger with
 mother of all slimes.
 
 > [!NOTE]
-> The story is complete, playable from the intro to the ending. Content and balancing are still changing.
+> The story is complete, playable from the intro to the ending.
 
 ---
 
 > *8 months ago...*
 >
-> We moved into the forest because of the slimes, to study them up close. She was a gifted alchemist. I was just a
-> beginner, and not a very skilled one. **I was too late.**
+> My wife and I moved into the forest to study its slimes up close. She was a gifted alchemist. I was just a beginner,
+> and not a very skilled one. Alchemy takes as much as it gives. But slime goo, she believed, could pay any price.
+> **I was too late.**
 >
-> All she left me was her pendant ... and her notebook. On every page, the same name was circled:
+> All she left me was her pendant, a drop of her blood sealed inside ... and her notebook. On every page, the same name was circled:
 > *"The mother of all slimes. Every slime is born of her goo, and her goo can transmute anything."*
 >
 > Below it, underlined:
 >
 > <h3 align="center"><ins>Even death?</ins></h3>
 >
-> Somewhere in this forest, the mother is hiding. So I hunt her children, harder than ever. Until she comes for me.
+> Somewhere in this forest, the mother is hiding. Her goo and my wife's blood might be worth a life. So I hunt her children. Until she comes for me.
 
 ## 📖 What's inside
 
 | Page          | What you find                                                         |
 |---------------|-----------------------------------------------------------------------|
 | **Home**      | The story, the goal and a way into every book                         |
-| **Play**      | The browser demo (six hunts), also in fullscreen                      |
+| **Play**      | The browser demo (eight hunts), also in fullscreen                    |
 | **Bestiary**  | Every slime with its stats, abilities and drops                       |
 | **Items**     | Ingredients and the equipment you craft from them, with their recipes |
 | **Forest**    | The map of the hunting grounds                                        |
 | **Spirits**   | The four companions that fight at your side                           |
 | **Abilities** | The skills you spend your XP on                                       |
 
-All data and art come straight from the game, so balance changes and new content arrive without touching the site.
+All data and art come straight from the game, so the site always matches it.
 
 ## 🎮 Controls
 
